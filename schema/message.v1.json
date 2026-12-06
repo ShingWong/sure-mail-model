@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ShingWong/sure-mail-model/schema/message.v1.json",
+  "title": "MessageRecord",
+  "description": "The logical message: one row per RFC 5322 message, not per mailbox copy.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "accountId",
+    "threadId",
+    "identityKind",
+    "subject",
+    "headers",
+    "to",
+    "cc",
+    "bcc",
+    "references",
+    "attachments",
+    "payloadLevel",
+    "createdAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "account:<messageId>, account:content:<hash>, or account:location:<folder>:<uidvalidity>:<uid>."
+    },
+    "accountId": { "type": "string", "minLength": 1 },
+    "threadId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "account:<threadRoot>."
+    },
+    "messageId": {
+      "type": ["string", "null"],
+      "description": "Normalized RFC 5322 Message-ID without angle brackets, lowercased."
+    },
+    "contentHash": { "type": ["string", "null"] },
+    "identityKind": {
+      "enum": ["message-id", "content-hash", "location"]
+    },
+    "inReplyTo": { "type": ["string", "null"] },
+    "references": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "from": {
+      "oneOf": [{ "$ref": "address.v1.json" }, { "type": "null" }]
+    },
+    "to": {
+      "type": "array",
+      "items": { "$ref": "address.v1.json" }
+    },
+    "cc": {
+      "type": "array",
+      "items": { "$ref": "address.v1.json" }
+    },
+    "bcc": {
+      "type": "array",
+      "items": { "$ref": "address.v1.json" }
+    },
+    "replyTo": {
+      "oneOf": [{ "$ref": "address.v1.json" }, { "type": "null" }]
+    },
+    "subject": { "type": "string" },
+    "date": {
+      "type": ["integer", "null"],
+      "description": "Date header as epoch milliseconds, when parseable."
+    },
+    "size": { "type": ["integer", "null"], "minimum": 0 },
+    "headers": {
+      "type": "object",
+      "description": "Lowercased field name to values in wire order.",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "string" }
+      }
+    },
+    "text": { "type": ["string", "null"] },
+    "html": { "type": ["string", "null"] },
+    "attachments": {
+      "type": "array",
+      "items": { "$ref": "attachment.v1.json" }
+    },
+    "raw": { "type": ["string", "null"] },
+    "payloadLevel": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "createdAt": { "type": "integer", "minimum": 0 }
+  }
+}

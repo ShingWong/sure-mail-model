@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: lint, generated, schemas, tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm ci
+
+      - run: npm run verify
+
+  parity:
+    name: differential parser parity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Pinned to the public snapshots the model was validated against. A
+      # snapshot that moves is a deliberate follow-up, not a silent CI input.
+      - uses: actions/checkout@v4
+        with:
+          repository: ShingWong/sure-wasm-core
+          ref: e890c2e05c55eafa0782a072a0cb160c2f1842be
+          path: sure-wasm-core
+
+      - uses: actions/checkout@v4
+        with:
+          repository: ShingWong/sure-mail
+          ref: 7a9c9c9799868cd9c623c9a3e8a3bedced184498
+          path: sure-mail
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build the product parser
+        working-directory: sure-mail
+        run: |
+          npm ci
+          npm run build --workspace @shing.wong/sure-mail-core
+
+      - run: npm ci
+
+      - name: Parse the shared corpus with both parsers
+        env:
+          SURE_WASM_CORE_DIR: ${{ github.workspace }}/sure-wasm-core
+          SURE_MAIL_DIR: ${{ github.workspace }}/sure-mail
+        run: npm run parity

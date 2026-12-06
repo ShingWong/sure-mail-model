@@ -1,0 +1,18 @@
+{
+  "id": null,
+  "accountId": "acct-1",
+  "mode": "new",
+  "inReplyTo": null,
+  "references": [],
+  "from": { "name": "Alice", "address": "alice@example.com" },
+  "to": [{ "name": "Bob", "address": "bob@example.com" }],
+  "cc": [],
+  "bcc": [],
+  "subject": "Draft subject",
+  "text": "Draft body.",
+  "attachments": [],
+  "status": "draft",
+  "createdAt": 1760713200000,
+  "updatedAt": 1760713200000,
+  "sentMessageId": null
+}

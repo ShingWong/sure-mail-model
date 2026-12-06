@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ShingWong/sure-mail-model/schema/draft.v1.json",
+  "title": "DraftRecord",
+  "description": "An unsent or in-flight composition. Drafts have their own save/send lifecycle.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "accountId",
+    "mode",
+    "to",
+    "cc",
+    "bcc",
+    "references",
+    "subject",
+    "text",
+    "attachments",
+    "status",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "id": { "type": ["string", "null"] },
+    "accountId": { "type": "string", "minLength": 1 },
+    "mode": {
+      "enum": ["new", "reply", "replyAll", "forward"]
+    },
+    "inReplyTo": { "type": ["string", "null"] },
+    "references": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "from": {
+      "oneOf": [{ "$ref": "address.v1.json" }, { "type": "null" }]
+    },
+    "to": {
+      "type": "array",
+      "items": { "$ref": "address.v1.json" }
+    },
+    "cc": {
+      "type": "array",
+      "items": { "$ref": "address.v1.json" }
+    },
+    "bcc": {
+      "type": "array",
+      "items": { "$ref": "address.v1.json" }
+    },
+    "subject": { "type": "string" },
+    "text": { "type": "string" },
+    "attachments": {
+      "type": "array",
+      "items": { "$ref": "attachment.v1.json" }
+    },
+    "status": {
+      "enum": ["draft", "sending", "sent", "failed"]
+    },
+    "createdAt": { "type": "integer", "minimum": 0 },
+    "updatedAt": { "type": "integer", "minimum": 0 },
+    "sentMessageId": { "type": ["string", "null"] }
+  }
+}

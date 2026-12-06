@@ -1,0 +1,14 @@
+{
+  "id": "acct-1:inbox:7:42",
+  "messageId": "acct-1:plain-1@example.com",
+  "accountId": "acct-1",
+  "folderId": "folder-inbox",
+  "uid": 42,
+  "uidvalidity": 7,
+  "internalDate": 1760702400000,
+  "size": 2048,
+  "flags": ["seen"],
+  "durability": "local-only",
+  "payloadLevel": 3,
+  "source": "imap"
+}

@@ -1,0 +1,124 @@
+{
+  "ascii-simple.eml": {
+    "subject": "Invoice October",
+    "from": [
+      {
+        "name": "Me",
+        "address": "me@example.com"
+      }
+    ],
+    "to": [
+      {
+        "name": "You",
+        "address": "you@example.com"
+      }
+    ],
+    "cc": [
+      {
+        "name": null,
+        "address": "cc@example.com"
+      }
+    ],
+    "bodyText": "Hi,\r\nPlease find the invoice attached.\r\n\r\nRegards,\r\nMe\r\n",
+    "bodyHtml": "",
+    "attachments": [],
+    "messageId": "ascii-1@example.com",
+    "threadRoot": "ascii-1@example.com"
+  },
+  "nested-multipart.eml": {
+    "subject": "Q3 report",
+    "from": [
+      {
+        "name": "Me",
+        "address": "me@example.com"
+      }
+    ],
+    "to": [
+      {
+        "name": null,
+        "address": "you@example.com"
+      }
+    ],
+    "cc": [],
+    "bodyText": "See the attached report.\r\n",
+    "bodyHtml": "<p>See the attached <b>report</b>.</p>",
+    "attachments": [
+      {
+        "filename": "bericht-q3.pdf",
+        "contentType": "application/pdf",
+        "size": 32
+      }
+    ],
+    "messageId": "nested-1@example.com",
+    "threadRoot": "nested-1@example.com"
+  },
+  "reply-chain.eml": {
+    "subject": "Re: Project status",
+    "from": [
+      {
+        "name": null,
+        "address": "me@example.com"
+      }
+    ],
+    "to": [
+      {
+        "name": null,
+        "address": "alice@example.com"
+      }
+    ],
+    "cc": [],
+    "bodyText": "Thanks for the update!\r\nOn Thu, 15 Oct 2026 09:30:00 +0000, Alice <alice@example.com> wrote:\r\n\r\n> Here is the status:\r\n> All on track.\r\n\r\n",
+    "bodyHtml": "",
+    "attachments": [],
+    "messageId": "reply-1@example.com",
+    "threadRoot": "root-1@example.com"
+  },
+  "unicode-attachment.eml": {
+    "subject": "Anhang",
+    "from": [
+      {
+        "name": null,
+        "address": "me@example.com"
+      }
+    ],
+    "to": [
+      {
+        "name": null,
+        "address": "you@example.com"
+      }
+    ],
+    "cc": [],
+    "bodyText": "Mit Anhang.\r\n",
+    "bodyHtml": "",
+    "attachments": [
+      {
+        "filename": "Übersicht 2026.csv",
+        "contentType": "text/csv",
+        "size": 12
+      }
+    ],
+    "messageId": "att-1@example.com",
+    "threadRoot": "att-1@example.com"
+  },
+  "utf8-quoted.eml": {
+    "subject": "Grüße aus München — Semesterstart",
+    "from": [
+      {
+        "name": "Jürgen Müller",
+        "address": "juergen@example.com"
+      }
+    ],
+    "to": [
+      {
+        "name": "Søren Ångström",
+        "address": "soren@example.com"
+      }
+    ],
+    "cc": [],
+    "bodyText": "Grüße aus München: Das ist eine sehr lange Zeile mit Umlauten äöü und mehr Text Das ist eine sehr lange Zeile mit Umlauten äöü und mehr Text Das ist eine sehr lange Zeile mit Umlauten äöü und mehr Text Das ist eine sehr lange Zeile mit Umlauten äöü und mehr Text  Ende.\r\nZweite Zeile mit ✨ Emoji.\r\n\r\n",
+    "bodyHtml": "",
+    "attachments": [],
+    "messageId": "utf8-1@example.com",
+    "threadRoot": "utf8-1@example.com"
+  }
+}

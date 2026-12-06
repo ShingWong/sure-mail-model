@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ShingWong/sure-mail-model/schema/flags.v1.json",
+  "title": "Flags",
+  "description": "Normalized message flags. System flags lose the IMAP backslash and are lowercased; custom keywords are preserved in lowercase.",
+  "type": "array",
+  "uniqueItems": true,
+  "items": {
+    "type": "string",
+    "minLength": 1,
+    "pattern": "^[a-z0-9$][a-z0-9$._-]*$"
+  },
+  "known": ["seen", "answered", "flagged", "deleted", "draft", "recent"]
+}

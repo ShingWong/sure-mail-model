@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ShingWong/sure-mail-model/schema/address.v1.json",
+  "title": "Address",
+  "description": "One mailbox. The display name is decoded; the address is the addr-spec.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["address"],
+  "properties": {
+    "name": {
+      "type": ["string", "null"],
+      "description": "Decoded display name, or null when the header had none."
+    },
+    "address": {
+      "type": "string",
+      "minLength": 1,
+      "description": "addr-spec, for example alice@example.com."
+    }
+  }
+}

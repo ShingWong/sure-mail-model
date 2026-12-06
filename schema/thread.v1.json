@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ShingWong/sure-mail-model/schema/thread.v1.json",
+  "title": "ThreadRecord",
+  "description": "An account-scoped conversation. Empty thread roots never collapse unrelated messages.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "accountId",
+    "subject",
+    "firstDate",
+    "lastDate",
+    "unreadCount",
+    "flaggedCount",
+    "messageIds"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "account:<threadRoot>."
+    },
+    "accountId": { "type": "string", "minLength": 1 },
+    "rootMessageId": { "type": ["string", "null"] },
+    "subject": { "type": "string" },
+    "firstDate": { "type": ["integer", "null"] },
+    "lastDate": { "type": ["integer", "null"] },
+    "unreadCount": { "type": "integer", "minimum": 0 },
+    "flaggedCount": { "type": "integer", "minimum": 0 },
+    "messageIds": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

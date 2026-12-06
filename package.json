@@ -1,0 +1,52 @@
+{
+  "name": "@shing.wong/sure-mail-model",
+  "version": "0.1.0",
+  "description": "Storage-agnostic mail domain model: canonical records, JSON Schemas, v6 SchemaInfo, repository interfaces and parser adapters.",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "author": "ShingWong",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ShingWong/sure-mail-model.git"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schema/*": "./schema/*",
+    "./fixtures/*": "./fixtures/*",
+    "./as": "./as/model.ts"
+  },
+  "files": [
+    "dist",
+    "schema",
+    "fixtures",
+    "as",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "check:schemas": "node scripts/validate-fixtures.mjs",
+    "check:generated": "node --experimental-strip-types scripts/generate-ts.mjs --check && node --experimental-strip-types scripts/generate-as.mjs --check",
+    "parity": "node --experimental-strip-types scripts/parity.mjs",
+    "verify": "npm run lint && npm run check:generated && npm run check:schemas && npm test",
+    "prepublishOnly": "npm run verify"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

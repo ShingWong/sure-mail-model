@@ -1,0 +1,14 @@
+{
+  "id": "acct-1:folder-archive:7:9",
+  "messageId": "acct-1:plain-1@example.com",
+  "accountId": "acct-1",
+  "folderId": "folder-archive",
+  "uid": 9,
+  "uidvalidity": 7,
+  "internalDate": 1760702400000,
+  "size": 2048,
+  "flags": [],
+  "durability": "server",
+  "payloadLevel": 3,
+  "source": "imap"
+}

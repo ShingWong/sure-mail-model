@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ShingWong/sure-mail-model/schema/attachment.v1.json",
+  "title": "Attachment",
+  "description": "Metadata for one attachment part. Bytes are not part of the record; they live in the message store.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["filename", "contentType", "size"],
+  "properties": {
+    "filename": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contentType": {
+      "type": "string",
+      "minLength": 1
+    },
+    "size": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Decoded size in bytes."
+    },
+    "disposition": {
+      "type": ["string", "null"],
+      "description": "inline, attachment, or another declared token."
+    },
+    "contentId": {
+      "type": ["string", "null"]
+    },
+    "partPath": {
+      "type": ["string", "null"],
+      "description": "Stable MIME part path, when the parser reported one."
+    }
+  }
+}

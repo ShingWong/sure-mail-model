@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ShingWong/sure-mail-model/schema/message-location.v1.json",
+  "title": "MessageLocationRecord",
+  "description": "One mailbox copy of a logical message. The same message may have several locations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "messageId",
+    "accountId",
+    "folderId",
+    "uid",
+    "uidvalidity",
+    "flags",
+    "durability",
+    "payloadLevel"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "account:folder:uidvalidity:uid."
+    },
+    "messageId": { "type": "string", "minLength": 1 },
+    "accountId": { "type": "string", "minLength": 1 },
+    "folderId": { "type": "string", "minLength": 1 },
+    "uid": { "type": "integer", "minimum": 0 },
+    "uidvalidity": { "type": "integer", "minimum": 0 },
+    "internalDate": { "type": ["integer", "null"] },
+    "size": { "type": ["integer", "null"], "minimum": 0 },
+    "flags": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "durability": {
+      "enum": ["local-only", "server"]
+    },
+    "payloadLevel": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "source": {
+      "type": ["string", "null"],
+      "enum": ["imap", "ingest", "import", null]
+    }
+  }
+}

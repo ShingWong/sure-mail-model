@@ -1,0 +1,29 @@
+{
+  "id": "acct-1:plain-1@example.com",
+  "accountId": "acct-1",
+  "threadId": "acct-1:plain-1@example.com",
+  "messageId": "plain-1@example.com",
+  "contentHash": null,
+  "identityKind": "message-id",
+  "inReplyTo": null,
+  "references": [],
+  "from": { "name": "Alice", "address": "alice@example.com" },
+  "to": [{ "name": "Bob", "address": "bob@example.com" }],
+  "cc": [],
+  "bcc": [],
+  "replyTo": null,
+  "subject": "Quarterly report",
+  "date": 1760702400000,
+  "size": 2048,
+  "headers": {
+    "subject": ["Quarterly report"],
+    "from": ["Alice <alice@example.com>"],
+    "to": ["Bob <bob@example.com>"]
+  },
+  "text": "Please find the report attached.",
+  "html": null,
+  "attachments": [],
+  "raw": null,
+  "payloadLevel": 3,
+  "createdAt": 1760702400000
+}

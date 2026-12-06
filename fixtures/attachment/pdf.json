@@ -1,0 +1,8 @@
+{
+  "filename": "invoice.pdf",
+  "contentType": "application/pdf",
+  "size": 32,
+  "disposition": "attachment",
+  "contentId": null,
+  "partPath": "1"
+}

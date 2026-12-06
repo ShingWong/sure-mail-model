@@ -1,0 +1,11 @@
+{
+  "id": "acct-1:root-1@example.com",
+  "accountId": "acct-1",
+  "rootMessageId": "root-1@example.com",
+  "subject": "Project status",
+  "firstDate": 1760616000000,
+  "lastDate": 1760706000000,
+  "unreadCount": 1,
+  "flaggedCount": 0,
+  "messageIds": ["acct-1:root-1@example.com", "acct-1:reply-1@example.com"]
+}

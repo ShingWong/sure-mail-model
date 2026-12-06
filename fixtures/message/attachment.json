@@ -1,0 +1,34 @@
+{
+  "id": "acct-1:content:sha256-6f1d2c",
+  "accountId": "acct-1",
+  "threadId": "acct-1:content:sha256-6f1d2c",
+  "messageId": null,
+  "contentHash": "sha256-6f1d2c",
+  "identityKind": "content-hash",
+  "inReplyTo": null,
+  "references": [],
+  "from": { "name": null, "address": "carol@example.com" },
+  "to": [],
+  "cc": [],
+  "bcc": [],
+  "replyTo": null,
+  "subject": "Invoice",
+  "date": null,
+  "size": 4096,
+  "headers": { "subject": ["Invoice"] },
+  "text": "See attached.",
+  "html": null,
+  "attachments": [
+    {
+      "filename": "invoice.pdf",
+      "contentType": "application/pdf",
+      "size": 32,
+      "disposition": "attachment",
+      "contentId": null,
+      "partPath": "1"
+    }
+  ],
+  "raw": null,
+  "payloadLevel": 3,
+  "createdAt": 1760709600000
+}
