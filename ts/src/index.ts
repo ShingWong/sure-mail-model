@@ -64,3 +64,16 @@ export type {
   RawMessage,
   RawPart,
 } from "./adapter.ts";
+
+export { MAIL_PORT_CONTRACT } from "./mail-port.ts";
+export type {
+  InboundAttachment,
+  InboundMessage,
+  InboundMessageSummary,
+  InboundQuery,
+  MailPort,
+  OutboundAttachment,
+  OutboundMessage,
+  OutboundRecipientResult,
+  OutboundSendResult,
+} from "./mail-port.ts";

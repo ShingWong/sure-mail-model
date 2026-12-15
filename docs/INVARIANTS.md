@@ -1,6 +1,6 @@
 # sure-mail-model — invariants
 
-> Status: specified · Contract version 1 · Package 0.1.0 · License MIT
+> Status: specified · Contract version 1 · Package 0.2.0 · License MIT
 > Source of truth: `schema/*.v1.json`, `ts/src/schema-info.ts` and
 > `fixtures/parity/expected.json`. The JSON wins on any disagreement.
 
@@ -51,6 +51,7 @@ and a schema, not a database or a parser.
 | `SURE-MAIL-MODEL-013` | Addresses and attachments are JSON columns in v1. Normalizing them into child tables is a future, additive change. | storage | schema + README | `message.v1.json`, `draft.v1.json` |
 | `SURE-MAIL-MODEL-014` | `messages` is not `WITHOUT ROWID`; external-content FTS uses `rowid`. | storage | consumer contract | README §v6, `STORAGE_SCHEMA` |
 | `SURE-MAIL-MODEL-015` | `sent_messages` is not part of model v1. | scope | review | README §v6 |
+| `SURE-MAIL-MODEL-016` | `MailPort` (`MAIL_PORT_CONTRACT = "mail-port.v1"`) is the only host-facing outbound/inbound boundary: `sendOutbound` submits mail, while `listInbound`/`getInbound`/`readInboundAttachment`/`readInboundAttachments` are read-only (no flag writes, moves, deletes or network I/O). | boundary | contract + reference adapter tests | `ts/src/mail-port.ts`, `docs/MAIL-PORT.md`, `test/mail-port.test.mjs` | specified |
 
 ## 5. Identity and thread rules
 

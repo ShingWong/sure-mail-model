@@ -105,6 +105,29 @@ interface DraftRepository {
 Synced messages, locations and threads are read-only from the UI's perspective.
 Drafts, accounts and folders have real CRUD.
 
+## Programmatic mail port
+
+`MailPort` is the host-facing boundary for outbound submission and read-only
+inbound attachment ingestion, with contract marker `MAIL_PORT_CONTRACT =
+"mail-port.v1"`:
+
+```ts
+interface MailPort {
+  sendOutbound(message: OutboundMessage): Promise<OutboundSendResult>;
+  listInbound(query?: InboundQuery): Promise<InboundMessageSummary[]>;
+  getInbound(messageId: string, accountId?: string | null): Promise<InboundMessage | null>;
+  readInboundAttachment(messageId: string, partPath?: string | null, accountId?: string | null): Promise<InboundAttachment | null>;
+  readInboundAttachments(messageId: string, accountId?: string | null): Promise<InboundAttachment[]>;
+}
+```
+
+Outbound messages carry decoded `Uint8Array` attachments; inbound reads return
+decoded bytes plus canonical record metadata and RFC 5322 provenance headers.
+Inbound methods are strictly read-only (no flag writes, moves, deletes or
+network I/O). The full semantics and a third-party adapter checklist are in
+[`docs/MAIL-PORT.md`](docs/MAIL-PORT.md). `sure-mail` ships the reference
+adapter over its WASM core and local store.
+
 ## Parser adapter
 
 `sure-mime` stays a raw bounded parser with no model dependency. `adaptRawMessage`
@@ -157,8 +180,9 @@ sibling `../sure-wasm-core` and `../sure-mail` checkouts.
 
 ## Versioning
 
-Contract version `v1`, package version `0.1.0`. Additive fields are minor;
-removing or changing the meaning of a record is major.
+Contract version `v1`, package version `0.2.0`. Additive fields are minor;
+removing or changing the meaning of a record is major. Package `0.2.0` adds
+the additive `MailPort` boundary and leaves record schemas unchanged.
 
 ## License
 
