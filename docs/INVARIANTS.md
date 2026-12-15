@@ -1,6 +1,6 @@
 # sure-mail-model — invariants
 
-> Status: specified · Contract version 1 · Package 0.2.0 · License MIT
+> Status: specified · Contract version 1 · Package 0.2.1 · License MIT
 > Source of truth: `schema/*.v1.json`, `ts/src/schema-info.ts` and
 > `fixtures/parity/expected.json`. The JSON wins on any disagreement.
 

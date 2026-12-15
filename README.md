@@ -180,7 +180,7 @@ sibling `../sure-wasm-core` and `../sure-mail` checkouts.
 
 ## Versioning
 
-Contract version `v1`, package version `0.2.0`. Additive fields are minor;
+Contract version `v1`, package version `0.2.1`. Additive fields are minor;
 removing or changing the meaning of a record is major. Package `0.2.0` adds
 the additive `MailPort` boundary and leaves record schemas unchanged.
 
